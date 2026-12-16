@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Surprise Is Waiting For You ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Global Ambient White Sparkle & Starfield Canvas -->
+  <canvas id="bg-sparkles-canvas" aria-hidden="true"></canvas>
+
+  <!-- Cinematic Transition Overlay -->
+  <div id="cinematic-overlay" class="cinematic-overlay" aria-hidden="true"></div>
+
+  <!-- Merged Cinematic Galaxy Sparkle Intro (Letter-by-Letter Name + Portrait Particle Reveal) -->
+  <div id="cinematic-sparkle-intro" class="cinematic-sparkle-intro hidden" aria-label="Cinematic sparkle intro">
+    <div class="sparkle-galaxy-core" aria-hidden="true"></div>
+    <canvas id="intro-galaxy-canvas"></canvas>
+    <button id="btn-skip-sparkle-intro" class="btn-skip-intro" type="button">
+      Skip Intro <span aria-hidden="true">→</span>
+    </button>
+  </div>
+
+  <!-- Floating Audio Mute / Unmute Control -->
+  <button
+    id="audio-toggle"
+    class="audio-toggle hidden"
+    type="button"
+    aria-label="Toggle birthday music"
+    title="Mute / Unmute Music"
+  >
+    <span class="audio-icon" id="audio-icon">🔊</span>
+    <span class="audio-label" id="audio-label">Music On</span>
+  </button>
+
+  <audio id="bg-music" loop preload="auto">
+    <source src="audio/birthday-music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- =========================================================
+       STAGE 1: LOGIN SCREEN – PERSONAL BIRTHDAY ENTRY
+       ========================================================= -->
+  <section id="stage-login" class="stage stage-fullscreen active" aria-labelledby="login-title">
+    <div class="ambient-glow glow-purple"></div>
+    <div class="ambient-glow glow-pink"></div>
+
+    <div class="login-card glass-panel reveal-in">
+      <div class="login-badge">✨ Private Birthday Entry ✨</div>
+      <h1 id="login-title" class="serif-title">A Little Surprise Is Waiting For You ❤️</h1>
+      <p class="login-subtitle" id="login-subtitle">
+        Only the birthday girl can unlock what's inside.
+      </p>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="input-group">
+          <label for="input-name">Enter Your Name</label>
+          <input
+            type="text"
+            id="input-name"
+            name="name"
+            placeholder="Your sweet name..."
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="input-dob">Enter Your Date of Birth</label>
+          <input
+            type="date"
+            id="input-dob"
+            name="dob"
+            required
+          />
+        </div>
+
+        <p id="login-error" class="login-error" role="alert" aria-live="polite"></p>
+
+        <button type="submit" id="btn-enter" class="btn-magical">
+          <span class="btn-glow"></span>
+          <span class="btn-text">ENTER ✨</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 2: RELATIONSHIP QUESTION
+       ========================================================= -->
+  <section id="stage-relationship" class="stage stage-fullscreen" aria-labelledby="relationship-title">
+    <div class="ambient-glow glow-pink"></div>
+    <div class="ambient-glow glow-gold"></div>
+
+    <div class="relationship-container">
+      <p class="eyebrow">Before we begin...</p>
+      <h2 id="relationship-title" class="serif-title">Who Am I To You? ❤️</h2>
+
+      <div class="relationship-grid" id="relationship-grid">
+        <button type="button" class="relation-card" data-relation="brother">
+          <span class="relation-emoji">🫂</span>
+          <span class="relation-label">Your Brother</span>
+          <span class="relation-shine"></span>
+        </button>
+
+        <button type="button" class="relation-card" data-relation="bestfriend">
+          <span class="relation-emoji">🌟</span>
+          <span class="relation-label">Your Best Friend</span>
+          <span class="relation-shine"></span>
+        </button>
+
+        <button type="button" class="relation-card" data-relation="partner">
+          <span class="relation-emoji">🤫</span>
+          <span class="relation-label">Your Partner in Crime</span>
+          <span class="relation-shine"></span>
+        </button>
+
+        <button type="button" class="relation-card" data-relation="everything">
+          <span class="relation-emoji">💖</span>
+          <span class="relation-label">Your Everything</span>
+          <span class="relation-shine"></span>
+        </button>
+      </div>
+
+      <div id="relation-feedback" class="relation-feedback" aria-live="polite">
+        <div id="hearts-burst" class="hearts-burst" aria-hidden="true"></div>
+        <p id="relation-message" class="relation-message"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 3: START SURPRISE BUTTON
+       ========================================================= -->
+  <section id="stage-intro" class="stage stage-fullscreen" aria-labelledby="intro-title">
+    <div class="ambient-glow glow-purple"></div>
+    <div class="intro-content">
+      <div class="sparkle-crown">✨</div>
+      <h2 id="intro-title" class="serif-title intro-title">Are You Ready For Something Special?</h2>
+      <p class="intro-hint">Turn up your volume &amp; take a deep breath...</p>
+      <button type="button" id="btn-start-surprise" class="btn-magical btn-large">
+        <span class="btn-glow"></span>
+        <span class="btn-text">START THE SURPRISE ✨</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN SCROLL STORY (STAGES 4 – 10)
+       ========================================================= -->
+  <main id="story-main" class="story-main hidden">
+
+    <!-- STAGE 4: HER NAME – WHITE SPARKLE PARTICLE ANIMATION -->
+    <section id="section-name" class="story-section section-name">
+      <canvas id="name-particle-canvas" aria-label="Sparkling particle animation of her name"></canvas>
+      <div class="name-caption-wrap scroll-reveal">
+        <p id="name-subtext" class="emotional-quote">
+          Today is not just another day... It's the day someone very special was born.
+        </p>
+        <div class="scroll-indicator" aria-hidden="true">
+          <span>Scroll Down</span>
+          <div class="scroll-arrow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 5: HER PHOTO – MAGICAL SCROLL EXPERIENCE -->
+    <section id="section-photo" class="story-section section-photo">
+      <div class="photo-experience-wrap">
+        <div class="photo-parallax-stage scroll-reveal" id="photo-parallax-stage">
+          <div class="photo-aura"></div>
+          <div class="photo-frame-cinematic">
+            <img id="sister-main-photo" src="images/sister.png" alt="Birthday Girl Portrait" />
+            <canvas id="photo-sparkles-canvas" aria-hidden="true"></canvas>
+            <div class="photo-vignette"></div>
+          </div>
+        </div>
+        <p id="photo-quote" class="emotional-quote scroll-reveal">
+          Some people make life beautiful just by being in it. You are one of them. ❤️
+        </p>
+      </div>
+    </section>
+
+    <!-- STAGE 6: BIRTHDAY CAKE AND CANDLE INTERACTION -->
+    <section id="section-cake" class="story-section section-cake">
+      <canvas id="cake-effects-canvas" aria-hidden="true"></canvas>
+      <div class="cake-celebration-glow" id="cake-celebration-glow"></div>
+
+      <div class="cake-stage-content scroll-reveal">
+        <h2 id="cake-heading" class="serif-title section-heading">Make a Wish, Birthday Girl! 🎂</h2>
+
+        <div class="cake-3d-wrapper" id="cake-3d-wrapper">
+          <div class="cake-3d">
+            <!-- Candles -->
+            <div class="candles-row" id="candles-row">
+              <div class="candle">
+                <div class="flame-wrap">
+                  <div class="flame-glow"></div>
+                  <div class="flame"></div>
+                </div>
+                <div class="wick"></div>
+                <div class="candle-body"></div>
+              </div>
+              <div class="candle candle-tall">
+                <div class="flame-wrap">
+                  <div class="flame-glow"></div>
+                  <div class="flame"></div>
+                </div>
+                <div class="wick"></div>
+                <div class="candle-body"></div>
+              </div>
+              <div class="candle">
+                <div class="flame-wrap">
+                  <div class="flame-glow"></div>
+                  <div class="flame"></div>
+                </div>
+                <div class="wick"></div>
+                <div class="candle-body"></div>
+              </div>
+            </div>
+
+            <!-- Top Tier -->
+            <div class="cake-tier tier-top">
+              <div class="tier-top-face"></div>
+              <div class="icing-drips">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <!-- Middle Tier -->
+            <div class="cake-tier tier-mid">
+              <div class="tier-top-face"></div>
+              <div class="icing-drips">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <!-- Bottom Tier -->
+            <div class="cake-tier tier-bottom">
+              <div class="tier-top-face"></div>
+              <div class="icing-drips">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <!-- Cake Plate -->
+            <div class="cake-plate"></div>
+          </div>
+        </div>
+
+        <button type="button" id="btn-blow-candles" class="btn-magical btn-gold">
+          <span class="btn-glow"></span>
+          <span class="btn-text">BLOW THE CANDLES 🕯️</span>
+        </button>
+
+        <p id="cake-wish-result" class="cake-wish-result hidden">
+          May all your dreams come true! ✨🎂
+        </p>
+      </div>
+    </section>
+
+    <!-- STAGE 7: SIX BEAUTIFUL MEMORIES – PHOTO GALLERY -->
+    <section id="section-memories" class="story-section section-memories">
+      <div class="memories-container scroll-reveal">
+        <h2 id="memories-heading" class="serif-title section-heading">
+          Open This... I Have Something Special For You 💌
+        </h2>
+
+        <!-- Glowing 3D Envelope -->
+        <div class="envelope-stage" id="envelope-stage">
+          <div class="envelope-3d" id="envelope-3d">
+            <div class="envelope-back"></div>
+            <div class="envelope-letter-preview">
+              <span>9 Priceless Memories ❤️</span>
+            </div>
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+            <div class="wax-seal">❤️</div>
+          </div>
+
+          <button type="button" id="btn-open-memories" class="btn-magical">
+            <span class="btn-glow"></span>
+            <span class="btn-text">OPEN YOUR MEMORIES</span>
+          </button>
+        </div>
+
+        <!-- 9-Photo Responsive Gallery -->
+        <div class="memories-gallery hidden" id="memories-gallery" aria-live="polite">
+          <!-- Populated dynamically from CONFIG.memories -->
+        </div>
+
+        <p id="memories-final-note" class="memories-final-note hidden"></p>
+      </div>
+    </section>
+
+    <!-- STAGE 8: FINGERPRINT INTERACTION – SISTER PROMISE -->
+    <section id="section-promise" class="story-section section-promise">
+      <div class="promise-container scroll-reveal">
+        <h2 id="promise-heading" class="serif-title section-heading">
+          One Last Thing... Can You Make A Promise? ❤️
+        </h2>
+
+        <p id="promise-instruction" class="promise-instruction">
+          Place your finger on the fingerprint and hold it...
+        </p>
+
+        <div class="scanner-wrapper">
+          <button
+            type="button"
+            id="fingerprint-btn"
+            class="fingerprint-btn"
+            aria-label="Hold to scan fingerprint and reveal promise"
+          >
+            <svg class="progress-ring" viewBox="0 0 160 160" aria-hidden="true">
+              <circle class="progress-ring-bg" cx="80" cy="80" r="72" />
+              <circle class="progress-ring-fill" id="scan-progress-circle" cx="80" cy="80" r="72" />
+            </svg>
+
+            <div class="scan-beam" aria-hidden="true"></div>
+
+            <!-- Glowing Fingerprint SVG -->
+            <svg class="fingerprint-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M50 15c-19 0-34 15-34 34 0 12 4 23 11 31" />
+              <path d="M50 22c-15 0-27 12-27 27 0 10 3 19 9 26" />
+              <path d="M50 29c-11 0-20 9-20 20 0 8 2 15 6 21" />
+              <path d="M50 36c-7 0-13 6-13 13 0 6 2 11 5 16" />
+              <path d="M50 43c-3 0-6 3-6 6 0 4 1 8 3 12" />
+              <path d="M50 15c19 0 34 15 34 34 0 9-2 18-6 25" />
+              <path d="M50 22c15 0 27 12 27 27 0 8-2 15-5 21" />
+              <path d="M50 29c11 0 20 9 20 20 0 6-1 12-4 17" />
+              <path d="M50 36c7 0 13 6 13 13 0 5-1 9-3 13" />
+              <path d="M50 49v18" />
+            </svg>
+          </button>
+
+          <div class="scan-status" id="scan-status">0%</div>
+        </div>
+
+        <div id="promise-lines" class="promise-lines" aria-live="polite">
+          <!-- Promise lines revealed sequentially -->
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 9: CRYING TEDDY BEAR – STOP CRYING INTERACTION -->
+    <section id="section-teddy" class="story-section section-teddy">
+      <div class="teddy-warm-bg" id="teddy-warm-bg"></div>
+      <div class="teddy-hearts-layer" id="teddy-hearts-layer" aria-hidden="true"></div>
+
+      <div class="teddy-container scroll-reveal">
+        <div class="teddy-scene" id="teddy-scene">
+          <div class="teddy-spotlight"></div>
+
+          <!-- 3D-Style CSS/SVG Teddy Bear -->
+          <div class="teddy-bear sad" id="teddy-bear" aria-label="Cute teddy bear">
+            <div class="teddy-ear left"><div class="inner-ear"></div></div>
+            <div class="teddy-ear right"><div class="inner-ear"></div></div>
+
+            <div class="teddy-head">
+              <div class="teddy-brow left"></div>
+              <div class="teddy-brow right"></div>
+
+              <div class="teddy-eye left">
+                <div class="eye-shine"></div>
+              </div>
+              <div class="teddy-eye right">
+                <div class="eye-shine"></div>
+              </div>
+
+              <!-- Animated Tears -->
+              <div class="tear-stream left">
+                <span class="tear-drop t1"></span>
+                <span class="tear-drop t2"></span>
+              </div>
+              <div class="tear-stream right">
+                <span class="tear-drop t1"></span>
+                <span class="tear-drop t2"></span>
+              </div>
+
+              <div class="teddy-blush left"></div>
+              <div class="teddy-blush right"></div>
+
+              <div class="teddy-muzzle">
+                <div class="teddy-nose"></div>
+                <div class="teddy-mouth"></div>
+              </div>
+            </div>
+
+            <div class="teddy-body">
+              <div class="teddy-bowtie">🎀</div>
+              <div class="teddy-belly"></div>
+              <div class="teddy-arm left"></div>
+              <div class="teddy-arm right"></div>
+              <div class="teddy-foot left"></div>
+              <div class="teddy-foot right"></div>
+            </div>
+          </div>
+        </div>
+
+        <h2 id="teddy-heading" class="serif-title section-heading">Hey... Why Are You Crying? 🥺</h2>
+
+        <button type="button" id="btn-stop-crying" class="btn-magical btn-pink">
+          <span class="btn-glow"></span>
+          <span class="btn-text">STOP CRYING 🧸❤️</span>
+        </button>
+
+        <!-- Handwritten Letter Reveal -->
+        <div class="letter-wrapper hidden" id="letter-wrapper">
+          <div class="handwritten-letter" id="handwritten-letter">
+            <div class="letter-paper-texture"></div>
+            <div class="letter-seal-top">💌 A Letter From Your Brother</div>
+            <div id="letter-body" class="letter-body">
+              <!-- Populated from CONFIG.letterParagraphs -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 10: FINAL SURPRISE – I AM YOUR SANTA 🎅 -->
+    <section id="section-santa" class="story-section section-santa">
+      <canvas id="santa-confetti-canvas" aria-hidden="true"></canvas>
+
+      <!-- Floating Balloons & Santa Night Sky Decor -->
+      <div class="santa-sky-decor" aria-hidden="true">
+        <div class="santa-sleigh">🎅✨</div>
+        <div class="balloon b1">🎈</div>
+        <div class="balloon b2">🎈</div>
+        <div class="balloon b3">🎈</div>
+        <div class="gift-deco g1">🎁</div>
+        <div class="gift-deco g2">🎁</div>
+      </div>
+
+      <div class="santa-container scroll-reveal">
+        <p class="eyebrow gold-eyebrow" id="santa-eyebrow">ONE LAST QUESTION... 🎁</p>
+        <h2 id="santa-heading" class="serif-title section-heading">WHAT IS YOUR BIRTHDAY WISH?</h2>
+
+        <!-- Wish Form -->
+        <form id="wish-form" class="wish-form">
+          <input
+            type="text"
+            id="wish-input"
+            class="wish-input"
+            placeholder="Write your little wish here..."
+            maxlength="220"
+            required
+          />
+          <button type="submit" id="btn-make-wish" class="btn-magical btn-gold">
+            <span class="btn-glow"></span>
+            <span class="btn-text">MAKE MY WISH COME TRUE ✨</span>
+          </button>
+        </form>
+
+        <!-- Magical Gift Box + Final Reveal -->
+        <div id="santa-reveal" class="santa-reveal hidden">
+          <div class="gift-box-3d" id="gift-box-3d">
+            <div class="gift-lid">
+              <div class="gift-bow">🎀</div>
+            </div>
+            <div class="gift-base">
+              <div class="gift-ribbon-v"></div>
+              <div class="gift-ribbon-h"></div>
+            </div>
+            <div class="gift-light-beam"></div>
+          </div>
+
+          <div class="wish-display-card" id="wish-display-card">
+            <span class="wish-tag">✨ Your Birthday Wish ✨</span>
+            <p id="displayed-wish-text" class="displayed-wish-text"></p>
+          </div>
+
+          <div class="final-santa-message" id="final-santa-message">
+            <h3 class="serif-title final-hbd">Happy Birthday, My Dear Sister! ❤️</h3>
+            <div class="santa-badge">I AM YOUR SANTA 🎅</div>
+            <p class="final-promise-copy">
+              Your wish is my command. Keep smiling, keep shining and never stop dreaming!
+            </p>
+            <p class="final-signature">
+              With Lots of Love,<br />
+              <span>Your Forever Annoying Brother ❤️</span>
+            </p>
+
+            <button type="button" id="btn-replay" class="btn-magical btn-outline">
+              <span class="btn-glow"></span>
+              <span class="btn-text">REPLAY OUR MAGICAL MEMORIES</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+    import { getDatabase, ref, push, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCy56_W8Ea74l13r_-0IXC70PLpCx9Dhxk",
+      authDomain: "akka-25357.firebaseapp.com",
+      databaseURL: "https://akka-25357-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "akka-25357",
+      storageBucket: "akka-25357.firebasestorage.app",
+      messagingSenderId: "819498456962",
+      appId: "1:819498456962:web:71d9ef01a2f17130e1a19b",
+      measurementId: "G-YTH00LKLKK"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    try { getAnalytics(app); } catch (_) {}
+    const db = getDatabase(app);
+
+    window.BirthdayFirebase = {
+      async saveWish(wish, sisterName, relationship) {
+        try {
+          await push(ref(db, "wishes"), {
+            name: sisterName || "Savitha",
+            wish,
+            relationship: relationship || "unknown",
+            createdAt: serverTimestamp(),
+            localTime: new Date().toISOString()
+          });
+        } catch (err) {
+          console.warn("Firebase saveWish error:", err);
+        }
+      },
+      async saveEvent(event, payload = {}) {
+        try {
+          await push(ref(db, "events"), {
+            event,
+            ...payload,
+            createdAt: serverTimestamp(),
+            localTime: new Date().toISOString()
+          });
+        } catch (err) {
+          console.warn("Firebase saveEvent error:", err);
+        }
+      }
+    };
+  </script>
+
+  <script src="profile-data.js"></script>
+  <script src="particles.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

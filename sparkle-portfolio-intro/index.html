@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savitha — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Persistent Subtle Galaxy Starfield -->
+  <canvas id="bg-stars-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       CINEMATIC SPARKLE INTRO OVERLAY
+       ========================================================= -->
+  <div id="intro-stage" class="intro-stage" role="dialog" aria-label="Cinematic intro animation">
+    <div class="galaxy-core" aria-hidden="true"></div>
+    <canvas id="intro-canvas"></canvas>
+
+    <button id="btn-skip-intro" class="btn-skip" type="button">
+      Skip Intro <span aria-hidden="true">→</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MAIN PORTFOLIO WEBSITE
+       ========================================================= -->
+  <div id="portfolio-site" class="portfolio-site">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#top" class="brand" id="nav-brand">SAVITHA</a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#about">About</a>
+          <a href="#work">Work</a>
+          <a href="#contact">Contact</a>
+          <button id="btn-replay-intro" class="btn-replay-sm" type="button">Replay Intro</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="hero-portrait-wrap">
+          <div class="portrait-blue-glow" aria-hidden="true"></div>
+          <div class="portrait-frame">
+            <img id="hero-portrait" src="profile.jpg" alt="Savitha Portrait" />
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <p class="hero-kicker">PORTFOLIO</p>
+          <h1 id="hero-name" class="hero-name">SAVITHA</h1>
+          <p class="hero-bio">
+            Crafting thoughtful digital experiences with clarity, precision, and quiet elegance.
+            Every detail is designed to feel effortless and memorable.
+          </p>
+          <div class="hero-actions">
+            <a href="#work" class="btn-primary">Explore Work</a>
+            <a href="#contact" class="btn-ghost">Get in Touch</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="content-section">
+        <div class="section-inner">
+          <p class="section-kicker">About</p>
+          <h2 class="section-title">Design, Storytelling &amp; Craft</h2>
+          <p class="section-text">
+            I focus on clean visual hierarchy, expressive motion, and human-centered interfaces
+            that turn complex ideas into calm, intuitive products.
+          </p>
+          <div class="skills-grid">
+            <div class="skill-card">
+              <h3>Visual Design</h3>
+              <p>Editorial typography, balanced layouts, and cohesive design systems.</p>
+            </div>
+            <div class="skill-card">
+              <h3>Interactive Motion</h3>
+              <p>Smooth Canvas animations, micro-interactions, and 60 FPS transitions.</p>
+            </div>
+            <div class="skill-card">
+              <h3>Front-End Craft</h3>
+              <p>Responsive, accessible HTML5, CSS3, and Vanilla JavaScript architecture.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Work Section -->
+      <section id="work" class="content-section">
+        <div class="section-inner">
+          <p class="section-kicker">Selected Work</p>
+          <h2 class="section-title">Featured Projects</h2>
+          <div class="work-grid">
+            <article class="work-card">
+              <span class="work-tag">01 / Interactive Experience</span>
+              <h3>Celestial Motion System</h3>
+              <p>Particle-driven storytelling built with HTML5 Canvas and custom easing curves.</p>
+            </article>
+            <article class="work-card">
+              <span class="work-tag">02 / Brand Identity</span>
+              <h3>Lumina Editorial</h3>
+              <p>Minimalist digital publication with refined serif typography and fluid grids.</p>
+            </article>
+            <article class="work-card">
+              <span class="work-tag">03 / Web Application</span>
+              <h3>Aurora Studio</h3>
+              <p>High-contrast interface system engineered for speed and visual clarity.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="content-section contact-section">
+        <div class="section-inner">
+          <p class="section-kicker">Contact</p>
+          <h2 class="section-title">Let's Create Something Memorable</h2>
+          <p class="section-text">
+            Open to creative collaborations, design partnerships, and select projects.
+          </p>
+          <a href="mailto:hello@example.com" class="btn-primary">Say Hello ✨</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 Savitha. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script src="profile-data.js"></script>
+  <script src="intro.js"></script>
+</body>
+</html>
